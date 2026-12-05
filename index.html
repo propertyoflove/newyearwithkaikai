@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e9ed">
+
+  <title>Happy New Year ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="decoration decoration-one"></div>
+  <div class="decoration decoration-two"></div>
+
+  <!-- VISITOR PAGE -->
+  <main id="visitorPage">
+
+    <section class="opening" id="opening">
+
+      <div class="tiny-label">Dearly friends of kaikai</div>
+
+      <div class="flower-symbol">✿</div>
+
+      <h1>Happy New <i>Year.</i></h1>
+
+      <p>
+        Terima kasih sudah jadi bagian perjalanan hidup Kaisaki. Truly an honor to surrounded by you all. I, Kaisaki wanna thank everyones who continue to love, care, and play with Kaikai thoroughout this 2026! :3
+      </p>
+
+      <button class="open-button" id="openButton">
+        OPEN <span>♡</span>
+      </button>
+
+      <div class="bottom-note">
+        With love, 
+        Kaikai
+      </div>
+
+    </section>
+
+
+    <!-- FLOWER POPUP -->
+    <div class="modal hidden" id="flowerModal">
+
+      <div class="modal-card">
+
+        <button class="close-button" id="closeModal" aria-label="Close">
+          ×
+        </button>
+
+        <div class="tiny-label">YOUR FLOWER IS...</div>
+
+        <div class="flower-illustration" id="flowerIllustration">
+          ✿
+        </div>
+
+        <h2 id="flowerName">Peony</h2>
+
+        <p id="flowerDescription"></p>
+
+        <div class="flower-meaning">
+          <span>ITS MEANING</span>
+          <p id="flowerMeaning"></p>
+        </div>
+
+        <button class="okay-button" id="okayButton">
+          NEXT ♡
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- PEOPLE GALLERY -->
+    <section class="people-section hidden" id="peopleSection">
+
+      <div class="gallery-intro">
+        <span class="tiny-label">a not-so love letter from Kaikai</span>
+        <h2>Teman <i>Kaikai</i></h2>
+        <p>A little something for each of you.</p>
+      </div>
+
+      <div class="people-grid" id="peopleGrid">
+      </div>
+
+      <p class="gallery-note">
+        Dearly, Kaisaki ♡
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- ADMIN PAGE -->
+  <main id="adminPage" class="admin-page hidden">
+
+    <div class="admin-container">
+
+      <div class="admin-top">
+        <div>
+          <span class="tiny-label">PRIVATE DASHBOARD</span>
+          <h1>Flower <i>Admin.</i></h1>
+        </div>
+
+        <button id="logoutButton" class="logout-button hidden">
+          Logout
+        </button>
+      </div>
+
+
+      <!-- LOGIN -->
+      <section id="loginSection" class="admin-card">
+
+        <h2>Welcome back.</h2>
+        <p>Sign in to manage your photo collection.</p>
+
+        <form id="loginForm">
+
+          <label>Email</label>
+          <input type="email" id="adminEmail" required>
+
+          <label>Password</label>
+          <input type="password" id="adminPassword" required>
+
+          <button class="admin-button" type="submit">
+            Login
+          </button>
+
+          <p id="loginMessage" class="admin-message"></p>
+
+        </form>
+
+      </section>
+
+
+      <!-- DASHBOARD -->
+      <section id="dashboardSection" class="hidden">
+
+        <div class="admin-card">
+
+          <h2 id="formTitle">Add a person</h2>
+
+          <form id="personForm">
+
+            <label>Person's name</label>
+
+            <input
+              type="text"
+              id="personName"
+              placeholder="Enter their name"
+              required
+            >
+
+            <label>Upload photo</label>
+
+            <input
+              type="file"
+              id="personPhoto"
+              accept="image/*"
+            >
+
+            <div class="preview-container hidden" id="previewContainer">
+              <img id="photoPreview" alt="Photo preview">
+            </div>
+
+            <button class="admin-button" type="submit" id="saveButton">
+              Add Person
+            </button>
+
+            <button
+              type="button"
+              class="cancel-button hidden"
+              id="cancelEdit"
+            >
+              Cancel editing
+            </button>
+
+            <p id="saveMessage" class="admin-message"></p>
+
+          </form>
+
+        </div>
+
+
+        <div class="admin-card">
+
+          <div class="collection-heading">
+            <div>
+              <h2>Your collection</h2>
+              <p>Manage the people displayed on your website.</p>
+            </div>
+
+            <span id="peopleCount">0 people</span>
+          </div>
+
+          <div id="adminPeopleList" class="admin-people-list"></div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
