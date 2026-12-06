@@ -254,32 +254,49 @@ async function loadPublicGallery() {
 // ==========================================
 
 async function downloadPhoto(url, name) {
+  if (!url) {
+    alert("Foto tidak ditemukan.");
+    return;
+  }
+
+  const filename = (name || "new-year-photo")
+    .replace(/[\\/:*?"<>|]/g, "_") + ".jpg";
+
   try {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error("Photo download failed");
+      throw new Error("Download failed: " + response.status);
     }
 
     const blob = await response.blob();
-    const objectURL = URL.createObjectURL(blob);
+    const imageUrl = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
-    link.href = objectURL;
-    link.download = `${name.replace(/[^\w-]+/g, "_")}.jpg`;
+    link.href = imageUrl;
+    link.download = filename;
+    link.style.display = "none";
 
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(objectURL), 1000);
+    setTimeout(() => {
+      URL.revokeObjectURL(imageUrl);
+    }, 10000);
 
   } catch (error) {
-    console.error(error);
-    alert("Unable to download this photo. Please try again.");
+    console.error("Download error:", error);
+
+    // Fallback: buka foto langsung
+    window.open(url, "_blank", "noopener");
+    
+    alert(
+      "Download otomatis tidak didukung browser ini. " +
+      "Tekan dan tahan foto yang terbuka, lalu pilih Download image atau Simpan gambar."
+    );
   }
 }
-
 
 // ==========================================
 // 9. ADMIN LOGIN
